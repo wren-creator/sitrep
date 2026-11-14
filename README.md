@@ -7,11 +7,14 @@ I travel for work, and the information I need before I fly is spread over a doze
 ## Run it
 
 ```
-./start.sh    # sets up the venv on first run, then runs in the background
+./start.sh        # sets up the venv on first run, then runs in the background
+./start.sh --lan  # same, but binds to 0.0.0.0 so other machines on your network can reach it
 ./stop.sh
 ```
 
 Open http://localhost:8765 (set `SITREP_PORT` to change it). Log is `data/server.log`. The first fetch of each source happens in the first few seconds.
+
+Running with `--lan` is meant for trusted networks, like a home lab, there's no auth in front of it.
 
 ## How it works
 
