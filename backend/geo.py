@@ -14,3 +14,4 @@ def ring_center(geom: dict) -> tuple[float, float]:
     polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
     ring = max((p[0] for p in polys), key=len)[:-1] or polys[0][0]
     return (sum(c[0] for c in ring) / len(ring), sum(c[1] for c in ring) / len(ring))
+# @iplxec
