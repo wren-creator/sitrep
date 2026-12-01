@@ -1,0 +1,31 @@
+# systemd unit for running sitrep on boot.
+#
+# Install:
+#   sudo cp deploy/sitrep.service /etc/systemd/system/sitrep.service
+#   # edit User= and the two WorkingDirectory/ExecStart paths below to
+#   # match your box if your checkout isn't at ~/git/sitrep
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now sitrep.service
+#
+# Runs uvicorn directly rather than through start.sh -- systemd already
+# handles backgrounding and restart-on-crash, so start.sh's own PID-file
+# bookkeeping would just be redundant here. Binds 0.0.0.0 (same as
+# start.sh --lan) so other machines on the network can reach it; there's
+# no auth in front of it, so only do this on a network you trust (see
+# README's "Run it" section).
+
+[Unit]
+Description=Sitrep
+After=network.target
+
+[Service]
+Type=simple
+User=lab-admin
+WorkingDirectory=/home/lab-admin/git/sitrep/backend
+Environment=SITREP_PORT=8765
+ExecStart=/home/lab-admin/git/sitrep/.venv/bin/uvicorn main:app --host 0.0.0.0 --port 8765
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
